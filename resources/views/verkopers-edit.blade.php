@@ -50,5 +50,75 @@
             Opslaan
         </button>
     </form>
+
+    {{-- Gekoppelde Contactpersonen sectie met JOIN data --}}
+    <div class="mt-10">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-2xl font-bold">Gekoppelde Contactpersonen</h2>
+            <a href="{{ route('verkopers.manageContactpersonen', $sneaker->id) }}" class="bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-md">
+                Contactpersonen Beheren
+            </a>
+        </div>
+
+        @if($gekoppeldeContactpersonen->count() > 0)
+            <div class="bg-white rounded-lg shadow overflow-hidden">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Naam</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Email</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Telefoonnummer</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Bedrijf</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Gekoppeld op</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Acties</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        @foreach($gekoppeldeContactpersonen as $contactpersoon)
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                    {{ $contactpersoon->naam }}
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                    {{ $contactpersoon->email }}
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                    {{ $contactpersoon->telefoonnummer }}
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                    {{ $contactpersoon->bedrijf ?? '-' }}
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                    {{ \Carbon\Carbon::parse($contactpersoon->gekoppeld_op)->format('d-m-Y H:i') }}
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <form action="{{ route('verkopers.detachContactpersoon', [$sneaker->id, $contactpersoon->id]) }}" method="POST" onsubmit="return confirm('Weet je zeker dat je deze koppeling wilt verwijderen?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="text-red-600 hover:text-red-900">
+                                            Verwijder koppeling
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        @else
+            <div class="bg-gray-50 border border-gray-200 rounded-lg p-6 text-center">
+                <p class="text-gray-600">Geen contactpersonen gekoppeld aan deze sneaker.</p>
+                <a href="{{ route('verkopers.manageContactpersonen', $sneaker->id) }}" class="text-blue-600 hover:underline mt-2 inline-block">
+                    Koppel nu contactpersonen
+                </a>
+            </div>
+        @endif
+
+        <div class="mt-4 bg-blue-50 border border-blue-200 rounded-lg p-4">
+            <p class="text-sm text-blue-800">
+                <strong>📊 JOIN Query:</strong> Deze tabel toont data uit de contactpersonen tabel gekoppeld via de contactpersoon_sneaker pivot tabel.
+            </p>
+        </div>
+    </div>
 </div>
 @endsection

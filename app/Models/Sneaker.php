@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Sneaker extends Model
 {
@@ -16,4 +17,13 @@ class Sneaker extends Model
         'price',
         'image',
     ];
+
+    /**
+     * Many-to-many relatie met Contactpersonen
+     */
+    public function contactpersonen(): BelongsToMany
+    {
+        return $this->belongsToMany(Contactpersoon::class, 'contactpersoon_sneaker')
+            ->withTimestamps();
+    }
 }

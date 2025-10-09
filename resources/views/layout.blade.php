@@ -20,6 +20,7 @@
         <nav class="space-x-6">
             <a href="{{ url('/') }}" class="text-gray-700 hover:text-blue-600">Home</a>
             <a href="{{ route('verkopers.index') }}" class="text-gray-700 hover:text-blue-600">Verkopers</a>
+            <a href="{{ route('contactpersonen.index') }}" class="text-gray-700 hover:text-blue-600">Contactpersonen</a>
         </nav>
     </div>
 </header>
